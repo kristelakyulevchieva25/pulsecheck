@@ -1,5 +1,7 @@
 package com.pulsecheck.monitor;
 
+import com.pulsecheck.monitor.cache.MonitorStatus;
+import com.pulsecheck.monitor.cache.MonitorStatusCache;
 import com.pulsecheck.monitor.dto.CreateMonitorRequest;
 import com.pulsecheck.monitor.dto.MonitorResponse;
 import com.pulsecheck.monitor.dto.UpdateMonitorRequest;
@@ -16,19 +18,29 @@ public class MonitorService {
 
     private final MonitorRepository monitorRepository;
     private final MonitorMapper monitorMapper;
+    private final MonitorStatusCache monitorStatusCache;
 
     public MonitorService(
             MonitorRepository monitorRepository,
-            MonitorMapper monitorMapper
+            MonitorMapper monitorMapper,
+            MonitorStatusCache monitorStatusCache
     ) {
         this.monitorRepository = monitorRepository;
         this.monitorMapper = monitorMapper;
+        this.monitorStatusCache = monitorStatusCache;
     }
 
     public MonitorResponse createMonitor(CreateMonitorRequest request) {
         Monitor monitor = monitorMapper.toEntity(request);
 
         Monitor savedMonitor = monitorRepository.save(monitor);
+
+        if (!savedMonitor.isActive()) {
+            monitorStatusCache.setStatus(
+                    savedMonitor.getId(),
+                    MonitorStatus.PAUSED
+            );
+        }
 
         return monitorMapper.toResponse(savedMonitor);
     }
@@ -54,9 +66,20 @@ public class MonitorService {
     ) {
         Monitor monitor = getMonitorEntity(id);
 
+        boolean wasActive = monitor.isActive();
+
         monitorMapper.updateEntity(request, monitor);
 
         Monitor updatedMonitor = monitorRepository.save(monitor);
+
+        if (!updatedMonitor.isActive()) {
+            monitorStatusCache.setStatus(
+                    id,
+                    MonitorStatus.PAUSED
+            );
+        } else if (!wasActive) {
+            monitorStatusCache.deleteStatus(id);
+        }
 
         return monitorMapper.toResponse(updatedMonitor);
     }
@@ -65,6 +88,8 @@ public class MonitorService {
         Monitor monitor = getMonitorEntity(id);
 
         monitorRepository.delete(monitor);
+
+        monitorStatusCache.deleteStatus(id);
     }
 
     @Transactional(readOnly = true)
