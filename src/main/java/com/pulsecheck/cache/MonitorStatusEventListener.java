@@ -1,11 +1,11 @@
-package com.pulsecheck.monitor.cache;
+package com.pulsecheck.cache;
 
 import com.pulsecheck.check.event.CheckCompletedEvent;
 import com.pulsecheck.entity.IncidentStatus;
 import com.pulsecheck.event.IncidentOpenedEvent;
 import com.pulsecheck.event.IncidentResolvedEvent;
-import com.pulsecheck.monitor.Monitor;
-import com.pulsecheck.monitor.repository.MonitorRepository;
+import com.pulsecheck.repository.Monitor;
+import com.pulsecheck.repository.MonitorRepository;
 import com.pulsecheck.repository.IncidentRepository;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;

@@ -1,8 +1,8 @@
 
 package com.pulsecheck;
 
-import com.pulsecheck.monitor.cache.MonitorStatus;
-import com.pulsecheck.monitor.cache.MonitorStatusCache;
+import com.pulsecheck.cache.MonitorStatus;
+import com.pulsecheck.cache.MonitorStatusCache;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

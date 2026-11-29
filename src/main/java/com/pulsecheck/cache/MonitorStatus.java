@@ -1,4 +1,4 @@
-package com.pulsecheck.monitor.cache;
+package com.pulsecheck.cache;
 
 public enum MonitorStatus {
     UP,

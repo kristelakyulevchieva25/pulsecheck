@@ -1,12 +1,12 @@
-package com.pulsecheck.monitor;
+package com.pulsecheck.repository;
 
-import com.pulsecheck.monitor.cache.MonitorStatus;
-import com.pulsecheck.monitor.cache.MonitorStatusCache;
-import com.pulsecheck.monitor.dto.CreateMonitorRequest;
-import com.pulsecheck.monitor.dto.MonitorResponse;
-import com.pulsecheck.monitor.dto.UpdateMonitorRequest;
-import com.pulsecheck.monitor.mapper.MonitorMapper;
-import com.pulsecheck.monitor.repository.MonitorRepository;
+import com.pulsecheck.cache.MonitorStatus;
+import com.pulsecheck.cache.MonitorStatusCache;
+import com.pulsecheck.dto.CreateMonitorRequest;
+import com.pulsecheck.dto.MonitorResponse;
+import com.pulsecheck.dto.UpdateMonitorRequest;
+import com.pulsecheck.mapper.MonitorMapper;
+import com.pulsecheck.repository.MonitorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

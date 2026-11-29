@@ -1,4 +1,4 @@
-package com.pulsecheck.monitor.cache;
+package com.pulsecheck.cache;
 
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;

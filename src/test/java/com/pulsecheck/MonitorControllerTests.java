@@ -1,7 +1,7 @@
 package com.pulsecheck;
 
-import com.pulsecheck.monitor.MonitorService;
-import com.pulsecheck.monitor.dto.CreateMonitorRequest;
+import com.pulsecheck.repository.MonitorService;
+import com.pulsecheck.dto.CreateMonitorRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
