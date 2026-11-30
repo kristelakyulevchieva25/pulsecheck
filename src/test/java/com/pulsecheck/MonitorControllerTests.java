@@ -1,7 +1,7 @@
 package com.pulsecheck;
 
-import com.pulsecheck.monitor.MonitorService;
-import com.pulsecheck.monitor.dto.CreateMonitorRequest;
+import com.pulsecheck.service.MonitorService;
+import com.pulsecheck.dto.CreateMonitorRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -106,8 +106,13 @@ class MonitorControllerTests {
     @Test
     void shouldReturnNotFoundForMissingMonitor() throws Exception {
         mockMvc.perform(get("/api/monitors/-1"))
-                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.error").value("Not Found"))
+                .andExpect(jsonPath("$.message")
+                        .value("Monitor with id -1 not found"))
+                .andExpect(jsonPath("$.path").value("/api/monitors/-1"))
+                .andExpect(jsonPath("$.fieldErrors").isArray());
     }
 
     @Test
