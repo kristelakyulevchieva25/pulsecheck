@@ -6,7 +6,7 @@ import com.pulsecheck.entity.IncidentStatus;
 import com.pulsecheck.exception.InvalidIncidentTransitionException;
 import com.pulsecheck.event.IncidentResolvedEvent;
 import com.pulsecheck.repository.IncidentRepository;
-import jakarta.persistence.EntityNotFoundException;
+import com.pulsecheck.exception.IncidentNotFoundException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -78,6 +78,6 @@ public class IncidentService {
 
     private Incident findIncidentOrThrow(Long id) {
         return incidentRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Incident not found: " + id));
+                .orElseThrow(() -> new IncidentNotFoundException(id));
     }
 }

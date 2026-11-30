@@ -3,12 +3,13 @@ package com.pulsecheck;
 import com.pulsecheck.dto.IncidentResponse;
 import com.pulsecheck.entity.Incident;
 import com.pulsecheck.entity.IncidentStatus;
+import com.pulsecheck.exception.IncidentNotFoundException;
 import com.pulsecheck.exception.InvalidIncidentTransitionException;
 import com.pulsecheck.event.IncidentResolvedEvent;
 import com.pulsecheck.monitor.Monitor;
 import com.pulsecheck.repository.IncidentRepository;
 import com.pulsecheck.service.IncidentService;
-import jakarta.persistence.EntityNotFoundException;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -131,7 +132,7 @@ class IncidentServiceTests {
     void throwsNotFoundWhenIncidentDoesNotExist() {
         when(incidentRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(EntityNotFoundException.class, () -> incidentService.acknowledge(99L));
+        assertThrows(IncidentNotFoundException.class, () -> incidentService.acknowledge(99L));
     }
 
     @Test

@@ -14,6 +14,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Set;
+
 @RestController
 @RequestMapping("/api/v1/incidents")
 @Tag(name = "Incidents", description = "Incident lifecycle management")
@@ -32,6 +34,12 @@ public class IncidentController {
             @RequestParam(required = false) IncidentStatus status,
             @PageableDefault(size = 20, sort = "startedAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
+        for (Sort.Order order : pageable.getSort()) {
+            if (!ALLOWED_SORT_FIELDS.contains(order.getProperty())) {
+                throw new IllegalArgumentException("Invalid sort field: " + order.getProperty());
+            }
+        }
+
         Page<IncidentResponse> page = incidentService.getIncidents(status, pageable);
         return ResponseEntity.ok(PageResponse.from(page));
     }
@@ -53,4 +61,8 @@ public class IncidentController {
     public ResponseEntity<IncidentResponse> resolve(@PathVariable Long id) {
         return ResponseEntity.ok(incidentService.resolve(id));
     }
+
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "id", "status", "startedAt", "acknowledgedAt", "resolvedAt"
+    );
 }
