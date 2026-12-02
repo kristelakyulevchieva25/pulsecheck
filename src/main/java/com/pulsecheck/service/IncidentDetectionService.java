@@ -42,17 +42,20 @@ public class IncidentDetectionService {
     @EventListener
     @Transactional
     public void onCheckCompleted(CheckCompletedEvent event) {
+        Monitor monitor = incidentRepository.findByIdForUpdate(event.monitorId())
+                .orElseThrow(() -> new IllegalStateException("Monitor not found: " + event.monitorId()));
+
         Optional<Incident> activeIncidentOpt =
                 incidentRepository.findFirstByMonitorIdAndStatusNot(event.monitorId(), IncidentStatus.RESOLVED);
 
         if (!event.success()) {
-            handleFailure(event, activeIncidentOpt);
+            handleFailure(event, monitor, activeIncidentOpt);
         } else {
             handleSuccess(event, activeIncidentOpt);
         }
     }
 
-    private void handleFailure(CheckCompletedEvent event, Optional<Incident> activeIncidentOpt) {
+    private void handleFailure(CheckCompletedEvent event, Monitor monitor, Optional<Incident> activeIncidentOpt) {
         if (activeIncidentOpt.isPresent()) {
             return;
         }
@@ -68,9 +71,6 @@ public class IncidentDetectionService {
         if (!allFailed) {
             return;
         }
-
-        Monitor monitor = monitorRepository.findById(event.monitorId())
-                .orElseThrow(() -> new IllegalStateException("Monitor not found: " + event.monitorId()));
 
         String cause = resolveCause(recentChecks.get(0), event);
 
