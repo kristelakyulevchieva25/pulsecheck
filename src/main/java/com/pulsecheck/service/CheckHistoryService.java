@@ -1,4 +1,3 @@
-
 package com.pulsecheck.service;
 
 import com.pulsecheck.dto.CheckHistoryResponse;

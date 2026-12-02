@@ -1,4 +1,3 @@
-
 package com.pulsecheck;
 
 import com.pulsecheck.entity.CheckResult;

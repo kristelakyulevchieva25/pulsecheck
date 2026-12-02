@@ -1,4 +1,3 @@
-
 package com.pulsecheck.dto;
 
 import java.util.List;

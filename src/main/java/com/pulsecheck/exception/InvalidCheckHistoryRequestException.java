@@ -1,4 +1,3 @@
-
 package com.pulsecheck.exception;
 
 public class InvalidCheckHistoryRequestException extends RuntimeException {
