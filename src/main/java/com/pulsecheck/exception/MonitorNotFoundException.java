@@ -1,4 +1,4 @@
-package com.pulsecheck.monitor;
+package com.pulsecheck.exception;
 
 
 import com.pulsecheck.exception.ResourceNotFoundException;

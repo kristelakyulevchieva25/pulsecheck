@@ -6,7 +6,7 @@ import com.pulsecheck.entity.IncidentStatus;
 import com.pulsecheck.exception.IncidentNotFoundException;
 import com.pulsecheck.exception.InvalidIncidentTransitionException;
 import com.pulsecheck.event.IncidentResolvedEvent;
-import com.pulsecheck.monitor.Monitor;
+import com.pulsecheck.entity.Monitor;
 import com.pulsecheck.repository.IncidentRepository;
 import com.pulsecheck.service.IncidentService;
 

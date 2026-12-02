@@ -1,10 +1,12 @@
-package com.pulsecheck.monitor;
+package com.pulsecheck.service;
+import com.pulsecheck.entity.Monitor;
+import com.pulsecheck.exception.MonitorNotFoundException;
 
-import com.pulsecheck.monitor.dto.CreateMonitorRequest;
-import com.pulsecheck.monitor.dto.MonitorResponse;
-import com.pulsecheck.monitor.dto.UpdateMonitorRequest;
-import com.pulsecheck.monitor.mapper.MonitorMapper;
-import com.pulsecheck.monitor.repository.MonitorRepository;
+import com.pulsecheck.dto.CreateMonitorRequest;
+import com.pulsecheck.dto.MonitorResponse;
+import com.pulsecheck.dto.UpdateMonitorRequest;
+import com.pulsecheck.mapper.MonitorMapper;
+import com.pulsecheck.repository.MonitorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
