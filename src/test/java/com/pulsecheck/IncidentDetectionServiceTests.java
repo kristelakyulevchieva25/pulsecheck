@@ -7,7 +7,6 @@ import com.pulsecheck.entity.IncidentStatus;
 import com.pulsecheck.event.IncidentOpenedEvent;
 import com.pulsecheck.event.IncidentResolvedEvent;
 import com.pulsecheck.monitor.Monitor;
-import com.pulsecheck.monitor.repository.MonitorRepository;
 import com.pulsecheck.repository.CheckResultRepository;
 import com.pulsecheck.repository.IncidentRepository;
 import com.pulsecheck.service.IncidentDetectionService;
@@ -39,9 +38,6 @@ class IncidentDetectionServiceTests {
     private IncidentRepository incidentRepository;
 
     @Mock
-    private MonitorRepository monitorRepository;
-
-    @Mock
     private ApplicationEventPublisher eventPublisher;
 
     @InjectMocks
@@ -55,6 +51,7 @@ class IncidentDetectionServiceTests {
         monitor = new Monitor();
         ReflectionTestUtils.setField(monitor, "id", 1L);
         now = Instant.parse("2026-11-26T10:00:00Z");
+        lenient().when(incidentRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(monitor));
     }
 
     private CheckResult checkResult(boolean success, Integer statusCode) {
@@ -84,8 +81,7 @@ class IncidentDetectionServiceTests {
                         checkResult(false, 500),
                         checkResult(false, 500)
                 ));
-        when(monitorRepository.findById(1L)).thenReturn(Optional.of(monitor));
-        when(incidentRepository.save(any(Incident.class))).thenAnswer(inv -> {
+            lenient().when(incidentRepository.findByIdForUpdate(anyLong())).thenReturn(Optional.of(monitor));        when(incidentRepository.save(any(Incident.class))).thenAnswer(inv -> {
             Incident inc = inv.getArgument(0);
             inc.setId(42L);
             return inc;
