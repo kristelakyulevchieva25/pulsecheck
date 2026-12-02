@@ -12,9 +12,17 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
 
 server:
   port: 8080
+
+pulsecheck:
+  cache:
+    monitor-status-ttl: 24h
 
 jwt:
   secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-characters-long}
