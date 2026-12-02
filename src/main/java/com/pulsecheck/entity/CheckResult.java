@@ -1,6 +1,6 @@
 package com.pulsecheck.entity;
 
-import com.pulsecheck.monitor.Monitor;
+import com.pulsecheck.entity.Monitor;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
