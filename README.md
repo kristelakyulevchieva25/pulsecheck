@@ -25,6 +25,16 @@ docker compose up -d
 
 The API runs on http://localhost:8080.
 
+`docker compose up -d` starts the local infrastructure:
+
+| Service | Container | Host port |
+|---|---|---|
+| PostgreSQL 17 | `pulsecheck-postgres` | `5433` |
+| Redis 7 | `pulsecheck-redis` | `6379` |
+| Apache Kafka 3.9 (KRaft, single node) | `pulsecheck-kafka` | `9092` |
+
+Check that everything is healthy with `docker compose ps`. Stop the services with `docker compose down` (add `-v` to also delete the database volume).
+
 ## Status
 
 In active development.
